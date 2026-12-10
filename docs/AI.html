@@ -1,20 +1,48 @@
 <!doctype html>
 <html lang="pt">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="style.css">
-        <title>Uso de IA</title>
-    </head>
-    <body>
-<nav class="site" aria-label="Site"><a class="brand" href="index.html">12MHZ</a><a href="codigo.html">Código</a><a href="IDE.html">Upload</a><a href="git_use.html">Git</a><a href="AI.html" aria-current="page">IA</a><a href="about.html">Equipa</a></nav>
-        <h1>Uso de IA</h1>
-        <p>
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="Como a equipa 12MHZ usa IA: website ou editor, e como pedir.">
+		<title>Uso de IA, 12MHZ docs</title>
+		<link rel="preconnect" href="https://api.fontshare.com">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="style.css">
+		<script src="search.js" defer></script>
+	</head>
+	<body class="docs-page">
+		<a class="skip" href="#main">Saltar para o conteúdo</a>
+		<header class="topbar">
+			<div class="topbar-inner">
+				<a class="wordmark" href="index.html" aria-label="12MHZ, início">12MHZ <span>docs</span></a>
+				<form class="search" role="search" action="#" hidden>
+					<label class="visually-hidden" for="q">Procurar na documentação</label>
+					<input id="q" type="search" name="q" placeholder="Procurar" autocomplete="off" spellcheck="false" aria-controls="q-results" aria-expanded="false">
+					<kbd aria-hidden="true">/</kbd>
+					<ol id="q-results" class="search-results" aria-label="Resultados" hidden></ol>
+				</form>
+				<a class="topbar-link" href="https://github.com/otzpt/Maze_12MHZ">GitHub</a>
+			</div>
+			<div class="wall" style="--at: 0px" aria-hidden="true"></div>
+		</header>
+		<div class="docs">
+			<details class="menu-mobile">
+				<summary>Menu: Uso de IA</summary>
+				<nav aria-label="Documentação"><h2 class="group">Começar</h2><ul><li><a href="index.html">Início</a></li></ul><h2 class="group">Guias</h2><ul><li><a href="codigo.html">Código, o básico</a></li><li><a href="IDE.html">IDEs e upload</a></li><li><a href="git_use.html">Git no terminal</a></li><li><a href="AI.html" aria-current="page">Uso de IA</a></li></ul><h2 class="group">Referência</h2><ul><li><a href="algoritmo.html">Algoritmo de exploração</a></li><li><a href="https://github.com/otzpt/Maze_12MHZ/blob/main/MICROPYTHON_BASICS.md">Guia completo de MicroPython (GitHub)</a></li></ul><h2 class="group">Equipa</h2><ul><li><a href="about.html">Sobre a equipa</a></li><li><a href="otzpt.html">otzpt</a></li><li><a href="santo.html">Santo</a></li></ul><h2 class="group">Em breve</h2><ul><li><span class="soon">Roadmap</span></li><li><span class="soon">Progresso</span></li></ul></nav>
+			</details>
+			<nav class="sidebar" aria-label="Documentação"><h2 class="group">Começar</h2><ul><li><a href="index.html">Início</a></li></ul><h2 class="group">Guias</h2><ul><li><a href="codigo.html">Código, o básico</a></li><li><a href="IDE.html">IDEs e upload</a></li><li><a href="git_use.html">Git no terminal</a></li><li><a href="AI.html" aria-current="page">Uso de IA</a></li></ul><h2 class="group">Referência</h2><ul><li><a href="algoritmo.html">Algoritmo de exploração</a></li><li><a href="https://github.com/otzpt/Maze_12MHZ/blob/main/MICROPYTHON_BASICS.md">Guia completo de MicroPython (GitHub)</a></li></ul><h2 class="group">Equipa</h2><ul><li><a href="about.html">Sobre a equipa</a></li><li><a href="otzpt.html">otzpt</a></li><li><a href="santo.html">Santo</a></li></ul><h2 class="group">Em breve</h2><ul><li><span class="soon">Roadmap</span></li><li><span class="soon">Progresso</span></li></ul></nav>
+			<main id="main" class="page">
+				<header class="page-head">
+					<h1>Uso de IA</h1>
+					<p class="lead">
             A IA ajuda a explicar erros e a escrever rascunhos. Não sabe como o nosso robô está montado
             e erra com confiança. Trata tudo o que ela escreve como um rascunho de um desconhecido: lê, compila e testa.
         </p>
-
-        <h2>Website ou IDE</h2>
+				</header>
+				<article class="prose">
+<h2 id="website-ou-ide">Website ou IDE</h2>
         <ul>
             <li>
                 <strong>Website (chat)</strong>: bom para perguntas e para aprender.
@@ -26,7 +54,7 @@
             </li>
         </ul>
 
-        <h2>Como pedir</h2>
+        <h2 id="como-pedir">Como pedir</h2>
         <p>Um bom pedido diz o contexto, o que esperavas e o que aconteceu.</p>
         <ul>
             <li>A placa (ex: Raspberry Pi Pico com MicroPython) e os sensores ligados, com os pins.</li>
@@ -40,7 +68,7 @@ Qual pode ser a causa?
 
 [codigo]</code></pre>
 
-        <h2>Boas práticas</h2>
+        <h2 id="boas-praticas">Boas práticas</h2>
         <ul>
             <li>Pede explicações, não só código. Se não percebes a resposta, não a uses.</li>
             <li>Um problema de cada vez.</li>
@@ -49,10 +77,27 @@ Qual pode ser a causa?
             <li>Não coloques passwords nem chaves de API nos pedidos.</li>
         </ul>
 
-        <h2>Regra da equipa</h2>
+        <h2 id="regra-da-equipa">Regra da equipa</h2>
         <p>
             O código da competição tem de ser entendido por quem o submete. Os juízes podem perguntar como funciona.
             Se não sabes explicar uma parte, pede à IA para a explicar até saberes.
         </p>
-    </body>
+				</article>
+				<nav class="pager" aria-label="Páginas"><a class="prev" href="git_use.html"><span>Anterior</span>Git no terminal</a><a class="next" href="algoritmo.html"><span>Seguinte</span>Algoritmo de exploração</a></nav>
+			</main>
+			<aside class="toc-col">
+				<nav class="contents" aria-labelledby="nesta"><h2 id="nesta">Nesta página</h2><ol><li><a href="#website-ou-ide">Website ou IDE</a></li><li><a href="#como-pedir">Como pedir</a></li><li><a href="#boas-praticas">Boas práticas</a></li><li><a href="#regra-da-equipa">Regra da equipa</a></li></ol></nav>
+			</aside>
+		</div>
+
+		<footer class="colophon">
+			<div class="container">
+				<div class="wall" style="--at: 24%" aria-hidden="true"></div>
+				<div class="row">
+					<p class="mark">12MHZ</p>
+					<p>Equipa de RoboCupJunior Rescue Maze. Código em <a href="https://github.com/otzpt/Maze_12MHZ">github.com/otzpt/Maze_12MHZ</a>, sob a licença AGPL-3.0. Referência do MicroPython em <a href="https://docs.micropython.org/en/latest/rp2/quickref.html">docs.micropython.org</a>.</p>
+				</div>
+			</div>
+		</footer>
+	</body>
 </html>

@@ -1,27 +1,46 @@
-
-    <!doctype html>
-    <html lang="pt">
-        <head>
-            <meta charset="UTF-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <link rel="stylesheet" href="style.css">
-            <title>Santo</title>
-        </head>
-        <body>
-<nav class="site" aria-label="Site"><a class="brand" href="index.html">12MHZ</a><a href="codigo.html">Código</a><a href="IDE.html">Upload</a><a href="git_use.html">Git</a><a href="AI.html">IA</a><a href="about.html" aria-current="page">Equipa</a></nav>
-            <header>
-                <h1>Santo</h1>
-                <p>Modelador, equipa 12MHZ (RoboCupJunior Rescue Maze)</p>
-                <nav>
-                    <a href="#sobre">Sobre mim</a> |
-                    <a href="#competencias">Competências</a> |
-                    <a href="#projetos">Projetos</a> |
-                    <a href="#contacto">Contacto</a>
-                </nav>
-            </header>
-            <main>
-                <section id="sobre">
-                    <h2>Sobre mim</h2>
+<!doctype html>
+<html lang="pt">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="Santo, modelador 3D da equipa 12MHZ.">
+		<title>Santo, 12MHZ docs</title>
+		<link rel="preconnect" href="https://api.fontshare.com">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="style.css">
+		<script src="search.js" defer></script>
+	</head>
+	<body class="docs-page">
+		<a class="skip" href="#main">Saltar para o conteúdo</a>
+		<header class="topbar">
+			<div class="topbar-inner">
+				<a class="wordmark" href="index.html" aria-label="12MHZ, início">12MHZ <span>docs</span></a>
+				<form class="search" role="search" action="#" hidden>
+					<label class="visually-hidden" for="q">Procurar na documentação</label>
+					<input id="q" type="search" name="q" placeholder="Procurar" autocomplete="off" spellcheck="false" aria-controls="q-results" aria-expanded="false">
+					<kbd aria-hidden="true">/</kbd>
+					<ol id="q-results" class="search-results" aria-label="Resultados" hidden></ol>
+				</form>
+				<a class="topbar-link" href="https://github.com/otzpt/Maze_12MHZ">GitHub</a>
+			</div>
+			<div class="wall" style="--at: 0px" aria-hidden="true"></div>
+		</header>
+		<div class="docs">
+			<details class="menu-mobile">
+				<summary>Menu: Santo</summary>
+				<nav aria-label="Documentação"><h2 class="group">Começar</h2><ul><li><a href="index.html">Início</a></li></ul><h2 class="group">Guias</h2><ul><li><a href="codigo.html">Código, o básico</a></li><li><a href="IDE.html">IDEs e upload</a></li><li><a href="git_use.html">Git no terminal</a></li><li><a href="AI.html">Uso de IA</a></li></ul><h2 class="group">Referência</h2><ul><li><a href="algoritmo.html">Algoritmo de exploração</a></li><li><a href="https://github.com/otzpt/Maze_12MHZ/blob/main/MICROPYTHON_BASICS.md">Guia completo de MicroPython (GitHub)</a></li></ul><h2 class="group">Equipa</h2><ul><li><a href="about.html">Sobre a equipa</a></li><li><a href="otzpt.html">otzpt</a></li><li><a href="santo.html" aria-current="page">Santo</a></li></ul><h2 class="group">Em breve</h2><ul><li><span class="soon">Roadmap</span></li><li><span class="soon">Progresso</span></li></ul></nav>
+			</details>
+			<nav class="sidebar" aria-label="Documentação"><h2 class="group">Começar</h2><ul><li><a href="index.html">Início</a></li></ul><h2 class="group">Guias</h2><ul><li><a href="codigo.html">Código, o básico</a></li><li><a href="IDE.html">IDEs e upload</a></li><li><a href="git_use.html">Git no terminal</a></li><li><a href="AI.html">Uso de IA</a></li></ul><h2 class="group">Referência</h2><ul><li><a href="algoritmo.html">Algoritmo de exploração</a></li><li><a href="https://github.com/otzpt/Maze_12MHZ/blob/main/MICROPYTHON_BASICS.md">Guia completo de MicroPython (GitHub)</a></li></ul><h2 class="group">Equipa</h2><ul><li><a href="about.html">Sobre a equipa</a></li><li><a href="otzpt.html">otzpt</a></li><li><a href="santo.html" aria-current="page">Santo</a></li></ul><h2 class="group">Em breve</h2><ul><li><span class="soon">Roadmap</span></li><li><span class="soon">Progresso</span></li></ul></nav>
+			<main id="main" class="page">
+				<header class="page-head">
+					<h1>Santo</h1>
+					<p class="lead">Modelador, equipa 12MHZ (RoboCupJunior Rescue Maze)</p>
+				</header>
+				<article class="prose">
+<section>
+                    <h2 id="sobre">Sobre mim</h2>
                     <p>
                         Sou o modelador 3D do robô, e colega de equipa do otzpt
                     </p>
@@ -29,31 +48,45 @@
                         Fora da competição, jogo brawlstars o dia todo
                     </p>
                 </section>
-                <section id="competencias">
-                    <h2>Competências</h2>
+                <section>
+                    <h2 id="competencias">Competências</h2>
                     <ul>
                         <li>C basico</li>
                         <li>Python basico</li>
                         <li>HTML intermedio e CSS basico</li>
                     </ul>
                 </section>
-                <section id="projetos">
-                    <h2>Projetos</h2>
+                <section>
+                    <h2 id="projetos">Projetos</h2>
                     <ul>
                         <li>
                             <p>NULL</p>
                         </li>
                     </ul>
                 </section>
-                <section id="contacto">
-                    <h2>Contacto</h2>
+                <section>
+                    <h2 id="contacto">Contacto</h2>
                     <ul>
                         <li>NULL</li>
                     </ul>
                 </section>
-            </main>
-            <footer>
-                <p><a href="about.html">Voltar à equipa</a></p>
-            </footer>
-        </body>
-    </html>
+<p class="back"><a href="about.html">Voltar à equipa</a></p>
+				</article>
+				<nav class="pager" aria-label="Páginas"><a class="prev" href="otzpt.html"><span>Anterior</span>otzpt</a><span></span></nav>
+			</main>
+			<aside class="toc-col">
+				<nav class="contents" aria-labelledby="nesta"><h2 id="nesta">Nesta página</h2><ol><li><a href="#sobre">Sobre mim</a></li><li><a href="#competencias">Competências</a></li><li><a href="#projetos">Projetos</a></li><li><a href="#contacto">Contacto</a></li></ol></nav>
+			</aside>
+		</div>
+
+		<footer class="colophon">
+			<div class="container">
+				<div class="wall" style="--at: 24%" aria-hidden="true"></div>
+				<div class="row">
+					<p class="mark">12MHZ</p>
+					<p>Equipa de RoboCupJunior Rescue Maze. Código em <a href="https://github.com/otzpt/Maze_12MHZ">github.com/otzpt/Maze_12MHZ</a>, sob a licença AGPL-3.0. Referência do MicroPython em <a href="https://docs.micropython.org/en/latest/rp2/quickref.html">docs.micropython.org</a>.</p>
+				</div>
+			</div>
+		</footer>
+	</body>
+</html>

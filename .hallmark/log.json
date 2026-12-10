@@ -1,0 +1,54 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "shape": "the arena (custom)",
+  "theme": "custom",
+  "axes": "light/display-heavy/chromatic-blue",
+  "hero": "arena map beside the head",
+  "nav": "wordmark and guides over a wall with a door",
+  "footer": "wall with a door, colophon",
+  "imagery": "none",
+  "photos": [],
+  "entry": "arena map",
+  "fingerprint": "custom/arena/map/wall-nav/wall-footer",
+  "sections": [
+   "hero arena map",
+   "facts and tile key",
+   "3,3 V drenched band",
+   "team tiles",
+   "colophon"
+  ],
+  "signature": "the home map, a maze whose tiles are the guides",
+  "waived": [],
+  "prompt": "team documentation for a RoboCupJunior Rescue Maze robot, full freedom, readable",
+  "date": "2026-12-10"
+ },
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "shape": "index-first",
+  "theme": "rim",
+  "axes": "dark/grotesk-sans/warm",
+  "hero": "index",
+  "nav": "edge-aligned",
+  "footer": "colophon block",
+  "imagery": "none",
+  "photos": [],
+  "entry": "guide index",
+  "fingerprint": "index-first/rim/index/edge-aligned/colophon",
+  "sections": [
+   "hero index",
+   "figures",
+   "band ruled rows",
+   "team rows",
+   "colophon"
+  ],
+  "signature": "the guide index as the first screen, arena measurements in Geist Mono",
+  "waived": [],
+  "prompt": "team documentation for a RoboCupJunior Rescue Maze robot",
+  "date": "2026-12-10"
+ }
+]

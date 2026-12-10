@@ -1,22 +1,50 @@
 <!doctype html>
 <html lang="pt">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="style.css">
-        <title>Código, o básico</title>
-    </head>
-    <body>
-<nav class="site" aria-label="Site"><a class="brand" href="index.html">12MHZ</a><a href="codigo.html" aria-current="page">Código</a><a href="IDE.html">Upload</a><a href="git_use.html">Git</a><a href="AI.html">IA</a><a href="about.html">Equipa</a></nav>
-        <h1>Código, o básico</h1>
-        <p>
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="Resumo de MicroPython na Raspberry Pi Pico para o robô da equipa 12MHZ.">
+		<title>Código, o básico, 12MHZ docs</title>
+		<link rel="preconnect" href="https://api.fontshare.com">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="style.css">
+		<script src="search.js" defer></script>
+	</head>
+	<body class="docs-page">
+		<a class="skip" href="#main">Saltar para o conteúdo</a>
+		<header class="topbar">
+			<div class="topbar-inner">
+				<a class="wordmark" href="index.html" aria-label="12MHZ, início">12MHZ <span>docs</span></a>
+				<form class="search" role="search" action="#" hidden>
+					<label class="visually-hidden" for="q">Procurar na documentação</label>
+					<input id="q" type="search" name="q" placeholder="Procurar" autocomplete="off" spellcheck="false" aria-controls="q-results" aria-expanded="false">
+					<kbd aria-hidden="true">/</kbd>
+					<ol id="q-results" class="search-results" aria-label="Resultados" hidden></ol>
+				</form>
+				<a class="topbar-link" href="https://github.com/otzpt/Maze_12MHZ">GitHub</a>
+			</div>
+			<div class="wall" style="--at: 0px" aria-hidden="true"></div>
+		</header>
+		<div class="docs">
+			<details class="menu-mobile">
+				<summary>Menu: Código, o básico</summary>
+				<nav aria-label="Documentação"><h2 class="group">Começar</h2><ul><li><a href="index.html">Início</a></li></ul><h2 class="group">Guias</h2><ul><li><a href="codigo.html" aria-current="page">Código, o básico</a></li><li><a href="IDE.html">IDEs e upload</a></li><li><a href="git_use.html">Git no terminal</a></li><li><a href="AI.html">Uso de IA</a></li></ul><h2 class="group">Referência</h2><ul><li><a href="algoritmo.html">Algoritmo de exploração</a></li><li><a href="https://github.com/otzpt/Maze_12MHZ/blob/main/MICROPYTHON_BASICS.md">Guia completo de MicroPython (GitHub)</a></li></ul><h2 class="group">Equipa</h2><ul><li><a href="about.html">Sobre a equipa</a></li><li><a href="otzpt.html">otzpt</a></li><li><a href="santo.html">Santo</a></li></ul><h2 class="group">Em breve</h2><ul><li><span class="soon">Roadmap</span></li><li><span class="soon">Progresso</span></li></ul></nav>
+			</details>
+			<nav class="sidebar" aria-label="Documentação"><h2 class="group">Começar</h2><ul><li><a href="index.html">Início</a></li></ul><h2 class="group">Guias</h2><ul><li><a href="codigo.html" aria-current="page">Código, o básico</a></li><li><a href="IDE.html">IDEs e upload</a></li><li><a href="git_use.html">Git no terminal</a></li><li><a href="AI.html">Uso de IA</a></li></ul><h2 class="group">Referência</h2><ul><li><a href="algoritmo.html">Algoritmo de exploração</a></li><li><a href="https://github.com/otzpt/Maze_12MHZ/blob/main/MICROPYTHON_BASICS.md">Guia completo de MicroPython (GitHub)</a></li></ul><h2 class="group">Equipa</h2><ul><li><a href="about.html">Sobre a equipa</a></li><li><a href="otzpt.html">otzpt</a></li><li><a href="santo.html">Santo</a></li></ul><h2 class="group">Em breve</h2><ul><li><span class="soon">Roadmap</span></li><li><span class="soon">Progresso</span></li></ul></nav>
+			<main id="main" class="page">
+				<header class="page-head">
+					<h1>Código, o básico</h1>
+					<p class="lead">
             O robô usa uma Raspberry Pi Pico com MicroPython (Python para microcontroladores).
             Esta página é um resumo. O guia completo está em
             <a href="https://github.com/otzpt/Maze_12MHZ/blob/main/MICROPYTHON_BASICS.md">MICROPYTHON_BASICS.md</a> (em inglês).
             Documentação oficial: <a href="https://docs.micropython.org/en/latest/rp2/quickref.html">docs.micropython.org (Pico)</a>.
         </p>
-
-        <h2>Estrutura</h2>
+				</header>
+				<article class="prose">
+<h2 id="estrutura">Estrutura</h2>
         <p>
             O ficheiro <code>main.py</code> corre sozinho quando a placa liga.
             O código no topo corre uma vez, o <code>while True:</code> corre sem parar.
@@ -33,13 +61,13 @@ while True:
         <p>O <code>print</code> aparece na consola do Thonny ou no <code>mpremote repl</code>. Quando algo não funciona, imprime os valores.</p>
         <p>A indentação (4 espaços) define os blocos. Não há <code>{ }</code> nem <code>;</code>.</p>
 
-        <h2>Variáveis</h2>
+        <h2 id="variaveis">Variáveis</h2>
 <pre><code>velocidade = 200      # numero inteiro
 cm = 12.5             # numero decimal
 parede = False        # True ou False
 PIN_LED = 15          # constante: nome em maiusculas, por convencao</code></pre>
 
-        <h2>Pins</h2>
+        <h2 id="pins">Pins</h2>
         <p>Os números são os GPIO (GP15 é <code>15</code>), não os números físicos dos pins na placa.</p>
 <pre><code>from machine import Pin, ADC, PWM
 
@@ -57,7 +85,7 @@ motor.freq(1000)
 motor.duty_u16(40000)                 # velocidade de 0 a 65535</code></pre>
         <p>A Pico funciona a 3,3 V. Os pins <strong>não</strong> aguentam 5 V (atenção ao ECHO do HC-SR04, precisa de divisor de tensão).</p>
 
-        <h2>Decisões e ciclos</h2>
+        <h2 id="decisoes-e-ciclos">Decisões e ciclos</h2>
 <pre><code>if distancia &lt; 10:
     parar()
 else:
@@ -66,11 +94,11 @@ else:
 for i in range(5):
     pass    # corre 5 vezes</code></pre>
 
-        <h2>Funções</h2>
+        <h2 id="funcoes">Funções</h2>
 <pre><code>def andar(velocidade):
     pass    # codigo aqui</code></pre>
 
-        <h2>Tempo sem parar o robô</h2>
+        <h2 id="tempo-sem-parar-o-robo">Tempo sem parar o robô</h2>
 <pre><code>ultimo = time.ticks_ms()
 
 while True:
@@ -81,7 +109,7 @@ while True:
     # o resto continua a correr</code></pre>
         <p><code>time.sleep()</code> para tudo. Usa <code>time.ticks_diff</code> e não <code>agora - ultimo</code>, o contador dá a volta.</p>
 
-        <h2>Erros comuns</h2>
+        <h2 id="erros-comuns">Erros comuns</h2>
         <ul>
             <li>Indentação errada ou tabs misturados com espaços.</li>
             <li>Falta de <code>:</code> no fim de <code>if</code>, <code>for</code>, <code>while</code>, <code>def</code>.</li>
@@ -90,5 +118,22 @@ while True:
             <li>Ligar 5 V a um pin da Pico.</li>
             <li>Ligar motores diretamente aos pins. Usa sempre uma ponte H e bateria própria, com o GND partilhado.</li>
         </ul>
-    </body>
+				</article>
+				<nav class="pager" aria-label="Páginas"><a class="prev" href="index.html"><span>Anterior</span>Início</a><a class="next" href="IDE.html"><span>Seguinte</span>IDEs e upload</a></nav>
+			</main>
+			<aside class="toc-col">
+				<nav class="contents" aria-labelledby="nesta"><h2 id="nesta">Nesta página</h2><ol><li><a href="#estrutura">Estrutura</a></li><li><a href="#variaveis">Variáveis</a></li><li><a href="#pins">Pins</a></li><li><a href="#decisoes-e-ciclos">Decisões e ciclos</a></li><li><a href="#funcoes">Funções</a></li><li><a href="#tempo-sem-parar-o-robo">Tempo sem parar o robô</a></li><li><a href="#erros-comuns">Erros comuns</a></li></ol></nav>
+			</aside>
+		</div>
+
+		<footer class="colophon">
+			<div class="container">
+				<div class="wall" style="--at: 24%" aria-hidden="true"></div>
+				<div class="row">
+					<p class="mark">12MHZ</p>
+					<p>Equipa de RoboCupJunior Rescue Maze. Código em <a href="https://github.com/otzpt/Maze_12MHZ">github.com/otzpt/Maze_12MHZ</a>, sob a licença AGPL-3.0. Referência do MicroPython em <a href="https://docs.micropython.org/en/latest/rp2/quickref.html">docs.micropython.org</a>.</p>
+				</div>
+			</div>
+		</footer>
+	</body>
 </html>

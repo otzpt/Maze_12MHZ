@@ -1,20 +1,48 @@
 <!doctype html>
 <html lang="pt">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="style.css">
-        <title>Git, como usar</title>
-    </head>
-    <body>
-<nav class="site" aria-label="Site"><a class="brand" href="index.html">12MHZ</a><a href="codigo.html">Código</a><a href="IDE.html">Upload</a><a href="git_use.html" aria-current="page">Git</a><a href="AI.html">IA</a><a href="about.html">Equipa</a></nav>
-        <h1>Git no terminal</h1>
-        <p>
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="O mínimo de git para a equipa 12MHZ trabalhar no mesmo repositório.">
+		<title>Git, como usar, 12MHZ docs</title>
+		<link rel="preconnect" href="https://api.fontshare.com">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="style.css">
+		<script src="search.js" defer></script>
+	</head>
+	<body class="docs-page">
+		<a class="skip" href="#main">Saltar para o conteúdo</a>
+		<header class="topbar">
+			<div class="topbar-inner">
+				<a class="wordmark" href="index.html" aria-label="12MHZ, início">12MHZ <span>docs</span></a>
+				<form class="search" role="search" action="#" hidden>
+					<label class="visually-hidden" for="q">Procurar na documentação</label>
+					<input id="q" type="search" name="q" placeholder="Procurar" autocomplete="off" spellcheck="false" aria-controls="q-results" aria-expanded="false">
+					<kbd aria-hidden="true">/</kbd>
+					<ol id="q-results" class="search-results" aria-label="Resultados" hidden></ol>
+				</form>
+				<a class="topbar-link" href="https://github.com/otzpt/Maze_12MHZ">GitHub</a>
+			</div>
+			<div class="wall" style="--at: 0px" aria-hidden="true"></div>
+		</header>
+		<div class="docs">
+			<details class="menu-mobile">
+				<summary>Menu: Git no terminal</summary>
+				<nav aria-label="Documentação"><h2 class="group">Começar</h2><ul><li><a href="index.html">Início</a></li></ul><h2 class="group">Guias</h2><ul><li><a href="codigo.html">Código, o básico</a></li><li><a href="IDE.html">IDEs e upload</a></li><li><a href="git_use.html" aria-current="page">Git no terminal</a></li><li><a href="AI.html">Uso de IA</a></li></ul><h2 class="group">Referência</h2><ul><li><a href="algoritmo.html">Algoritmo de exploração</a></li><li><a href="https://github.com/otzpt/Maze_12MHZ/blob/main/MICROPYTHON_BASICS.md">Guia completo de MicroPython (GitHub)</a></li></ul><h2 class="group">Equipa</h2><ul><li><a href="about.html">Sobre a equipa</a></li><li><a href="otzpt.html">otzpt</a></li><li><a href="santo.html">Santo</a></li></ul><h2 class="group">Em breve</h2><ul><li><span class="soon">Roadmap</span></li><li><span class="soon">Progresso</span></li></ul></nav>
+			</details>
+			<nav class="sidebar" aria-label="Documentação"><h2 class="group">Começar</h2><ul><li><a href="index.html">Início</a></li></ul><h2 class="group">Guias</h2><ul><li><a href="codigo.html">Código, o básico</a></li><li><a href="IDE.html">IDEs e upload</a></li><li><a href="git_use.html" aria-current="page">Git no terminal</a></li><li><a href="AI.html">Uso de IA</a></li></ul><h2 class="group">Referência</h2><ul><li><a href="algoritmo.html">Algoritmo de exploração</a></li><li><a href="https://github.com/otzpt/Maze_12MHZ/blob/main/MICROPYTHON_BASICS.md">Guia completo de MicroPython (GitHub)</a></li></ul><h2 class="group">Equipa</h2><ul><li><a href="about.html">Sobre a equipa</a></li><li><a href="otzpt.html">otzpt</a></li><li><a href="santo.html">Santo</a></li></ul><h2 class="group">Em breve</h2><ul><li><span class="soon">Roadmap</span></li><li><span class="soon">Progresso</span></li></ul></nav>
+			<main id="main" class="page">
+				<header class="page-head">
+					<h1>Git no terminal</h1>
+					<p class="lead">
             Esta página cobre o mínimo para trabalhar em equipa no repositório do GitHub.
             O git guarda o histórico do código e deixa duas pessoas editar os mesmos ficheiros sem se pisarem.
         </p>
-
-        <details>
+				</header>
+				<article class="prose">
+<details>
             <summary>Index</summary>
             <ul>
                 <li><a href="#conceitos">Conceitos</a></li>
@@ -30,7 +58,7 @@
         <h2 id="conceitos">Conceitos</h2>
         <ul>
             <li><strong>repositório (repo)</strong>: a pasta do projeto com todo o histórico.</li>
-            <li><strong>commit</strong>: um "save" com uma mensagem a dizer o que mudou.</li>
+            <li><strong>commit</strong>: um “save” com uma mensagem a dizer o que mudou.</li>
             <li><strong>push</strong>: envia os teus commits para o GitHub.</li>
             <li><strong>pull</strong>: traz do GitHub os commits dos outros.</li>
             <li><strong>branch</strong>: uma linha de trabalho separada. A principal chama-se <code>main</code>.</li>
@@ -124,5 +152,22 @@ a versao do outro
                 corre <code>git status</code> e lê o que diz. Se continuar confuso, pede ajuda antes de tentar outros comandos.
             </li>
         </ul>
-    </body>
+				</article>
+				<nav class="pager" aria-label="Páginas"><a class="prev" href="IDE.html"><span>Anterior</span>IDEs e upload</a><a class="next" href="AI.html"><span>Seguinte</span>Uso de IA</a></nav>
+			</main>
+			<aside class="toc-col">
+				<nav class="contents" aria-labelledby="nesta"><h2 id="nesta">Nesta página</h2><ol><li><a href="#conceitos">Conceitos</a></li><li><a href="#setup">Configuração inicial (só uma vez)</a></li><li><a href="#clone">Descarregar o projeto (só uma vez)</a></li><li><a href="#ciclo">O ciclo do dia a dia</a></li><li><a href="#conflitos">Conflitos</a></li><li><a href="#regras">Regras da equipa</a></li><li><a href="#erros">Erros comuns</a></li></ol></nav>
+			</aside>
+		</div>
+
+		<footer class="colophon">
+			<div class="container">
+				<div class="wall" style="--at: 24%" aria-hidden="true"></div>
+				<div class="row">
+					<p class="mark">12MHZ</p>
+					<p>Equipa de RoboCupJunior Rescue Maze. Código em <a href="https://github.com/otzpt/Maze_12MHZ">github.com/otzpt/Maze_12MHZ</a>, sob a licença AGPL-3.0. Referência do MicroPython em <a href="https://docs.micropython.org/en/latest/rp2/quickref.html">docs.micropython.org</a>.</p>
+				</div>
+			</div>
+		</footer>
+	</body>
 </html>

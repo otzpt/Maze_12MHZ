@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+        <title>IDEs e upload para o robô</title>
+    </head>
+    <body>
+<nav class="site" aria-label="Site"><a class="brand" href="index.html">12MHZ</a><a href="codigo.html">Código</a><a href="IDE.html" aria-current="page">Upload</a><a href="git_use.html">Git</a><a href="AI.html">IA</a><a href="about.html">Equipa</a></nav>
+        <h1>IDEs e upload para o robô</h1>
+        <p>
+            O robô usa uma Raspberry Pi Pico com MicroPython. Não há compilação: copias os ficheiros <code>.py</code> para a placa.
+            Podes escrever o código no editor que quiseres (VS Code, V-Agent, Neovim, etc.) e enviar pelo terminal com o <strong>mpremote</strong>.
+        </p>
+
+        <h2>Que IDE usar</h2>
+        <ul>
+            <li>
+                <strong>Thonny</strong>: o mais simples, ideal para começar. Escolher se nunca usaste nada.
+                <a href="https://thonny.org">Download</a>
+            </li>
+            <li>
+                <strong>VS Code + MicroPico</strong>: editor melhor, envia e corre com um botão.
+                <a href="https://code.visualstudio.com/download">Download VS Code</a> |
+                <a href="https://marketplace.visualstudio.com/items?itemName=paulober.pico-w-go">Extensão MicroPico</a>
+            </li>
+            <li>
+                <strong>mpremote</strong>: só terminal, funciona com qualquer editor.
+                <a href="https://docs.micropython.org/en/latest/reference/mpremote.html">Documentação</a>
+            </li>
+            <li>
+                <strong>V-Agent</strong>: fork simplificado do Zed, feito pelo otzpt. Interface mais fácil de usar e melhor integração com IA.
+                O upload para o robô faz-se com o mpremote.
+                <a href="https://github.com/otzpt/V-Agent">GitHub</a>
+            </li>
+        </ul>
+
+        <h2>Passo 0: instalar o MicroPython na Pico (só uma vez)</h2>
+        <ol>
+            <li>Descarrega o ficheiro <code>.uf2</code> da tua placa em <a href="https://micropython.org/download/?port=rp2">micropython.org/download</a> (Pico, Pico W e Pico 2 têm ficheiros diferentes).</li>
+            <li>Segura o botão <strong>BOOTSEL</strong> e liga a Pico ao computador pelo USB.</li>
+            <li>Aparece como uma pen. Copia o <code>.uf2</code> para lá. A Pico reinicia sozinha com o MicroPython.</li>
+        </ol>
+        <p>O Thonny também faz isto: canto inferior direito &gt; Configure interpreter &gt; Install or update MicroPython.</p>
+
+        <h2>Opção 1: Thonny</h2>
+        <ol>
+            <li>Canto inferior direito: escolhe <strong>MicroPython (Raspberry Pi Pico)</strong>.</li>
+            <li>Abre o <code>main.py</code>.</li>
+            <li>Botão verde (Run) para testar sem guardar na placa.</li>
+            <li>Ficheiro &gt; Guardar como &gt; Raspberry Pi Pico, com o nome <code>main.py</code>, para correr sempre que liga.</li>
+        </ol>
+
+        <h2>Opção 2: mpremote (sem IDE)</h2>
+        <p>Instalação (precisa de Python):</p>
+<pre><code>pip install --user mpremote</code></pre>
+<pre><code>mpremote devs                   # mostra a porta da Pico
+mpremote run main.py            # corre sem guardar na placa
+mpremote cp main.py :main.py    # guarda na placa, corre sempre que liga
+mpremote ls                     # lista os ficheiros na placa
+mpremote repl                   # consola, Ctrl+] para sair</code></pre>
+        <p>Corre estes comandos dentro da pasta do projeto. Na consola, <code>Ctrl+C</code> para o programa e <code>Ctrl+D</code> reinicia.</p>
+
+        <h3>Permissões no Linux</h3>
+        <p>
+            Se falhar com "permission denied", o teu utilizador não tem acesso à porta serie.
+            O grupo certo depende da distribuição (por exemplo <code>dialout</code> em Debian/Ubuntu, <code>uucp</code> em Arch).
+            Vê com <code>ls -l /dev/ttyACM0</code> qual é o grupo da porta.
+        </p>
+
+        <h2>Erros comuns</h2>
+        <ul>
+            <li><strong>Porta não aparece</strong>: o cabo é só de carga. Usa um cabo de dados.</li>
+            <li><strong>Porta ocupada</strong>: fecha o Thonny ou outro <code>mpremote repl</code>, só um programa usa a porta de cada vez.</li>
+            <li><strong>Não responde</strong>: o <code>main.py</code> está num ciclo infinito. Carrega <code>Ctrl+C</code> na consola antes de enviar.</li>
+            <li><strong>Pen RPI-RP2 aparece em vez da porta</strong>: o MicroPython não está instalado. Faz o passo 0.</li>
+        </ul>
+
+        <h2>Nota</h2>
+        <p>Estes comandos não foram testados no robô da equipa. Confirma a placa e a porta antes de usar.</p>
+    </body>
+</html>

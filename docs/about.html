@@ -1,16 +1,45 @@
 <!doctype html>
 <html lang="pt">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="style.css">
-        <title>About</title>
-    </head>
-    <body>
-<nav class="site" aria-label="Site"><a class="brand" href="index.html">12MHZ</a><a href="codigo.html">Código</a><a href="IDE.html">Upload</a><a href="git_use.html">Git</a><a href="AI.html">IA</a><a href="about.html" aria-current="page">Equipa</a></nav>
-        <h1>About 12MHZ</h1>
-        <p>Esta equipa chama-se <strong>12MHZ</strong> e tem 2 participantes, foi formada para robocup Rescue Maze</p>
-        <h2>Participantes da equipa</h2>
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="A equipa 12MHZ e a competição RoboCupJunior Rescue Maze.">
+		<title>About, 12MHZ docs</title>
+		<link rel="preconnect" href="https://api.fontshare.com">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="style.css">
+		<script src="search.js" defer></script>
+	</head>
+	<body class="docs-page">
+		<a class="skip" href="#main">Saltar para o conteúdo</a>
+		<header class="topbar">
+			<div class="topbar-inner">
+				<a class="wordmark" href="index.html" aria-label="12MHZ, início">12MHZ <span>docs</span></a>
+				<form class="search" role="search" action="#" hidden>
+					<label class="visually-hidden" for="q">Procurar na documentação</label>
+					<input id="q" type="search" name="q" placeholder="Procurar" autocomplete="off" spellcheck="false" aria-controls="q-results" aria-expanded="false">
+					<kbd aria-hidden="true">/</kbd>
+					<ol id="q-results" class="search-results" aria-label="Resultados" hidden></ol>
+				</form>
+				<a class="topbar-link" href="https://github.com/otzpt/Maze_12MHZ">GitHub</a>
+			</div>
+			<div class="wall" style="--at: 0px" aria-hidden="true"></div>
+		</header>
+		<div class="docs">
+			<details class="menu-mobile">
+				<summary>Menu: Sobre a equipa</summary>
+				<nav aria-label="Documentação"><h2 class="group">Começar</h2><ul><li><a href="index.html">Início</a></li></ul><h2 class="group">Guias</h2><ul><li><a href="codigo.html">Código, o básico</a></li><li><a href="IDE.html">IDEs e upload</a></li><li><a href="git_use.html">Git no terminal</a></li><li><a href="AI.html">Uso de IA</a></li></ul><h2 class="group">Referência</h2><ul><li><a href="algoritmo.html">Algoritmo de exploração</a></li><li><a href="https://github.com/otzpt/Maze_12MHZ/blob/main/MICROPYTHON_BASICS.md">Guia completo de MicroPython (GitHub)</a></li></ul><h2 class="group">Equipa</h2><ul><li><a href="about.html" aria-current="page">Sobre a equipa</a></li><li><a href="otzpt.html">otzpt</a></li><li><a href="santo.html">Santo</a></li></ul><h2 class="group">Em breve</h2><ul><li><span class="soon">Roadmap</span></li><li><span class="soon">Progresso</span></li></ul></nav>
+			</details>
+			<nav class="sidebar" aria-label="Documentação"><h2 class="group">Começar</h2><ul><li><a href="index.html">Início</a></li></ul><h2 class="group">Guias</h2><ul><li><a href="codigo.html">Código, o básico</a></li><li><a href="IDE.html">IDEs e upload</a></li><li><a href="git_use.html">Git no terminal</a></li><li><a href="AI.html">Uso de IA</a></li></ul><h2 class="group">Referência</h2><ul><li><a href="algoritmo.html">Algoritmo de exploração</a></li><li><a href="https://github.com/otzpt/Maze_12MHZ/blob/main/MICROPYTHON_BASICS.md">Guia completo de MicroPython (GitHub)</a></li></ul><h2 class="group">Equipa</h2><ul><li><a href="about.html" aria-current="page">Sobre a equipa</a></li><li><a href="otzpt.html">otzpt</a></li><li><a href="santo.html">Santo</a></li></ul><h2 class="group">Em breve</h2><ul><li><span class="soon">Roadmap</span></li><li><span class="soon">Progresso</span></li></ul></nav>
+			<main id="main" class="page">
+				<header class="page-head">
+					<h1>About 12MHZ</h1>
+					<p class="lead">Esta equipa chama-se <strong>12MHZ</strong> e tem 2 participantes, foi formada para robocup Rescue Maze</p>
+				</header>
+				<article class="prose">
+<h2 id="participantes-da-equipa">Participantes da equipa</h2>
         <ul>
             <li>
                 <a href="otzpt.html">otzpt</a>
@@ -21,7 +50,7 @@
                 <p>Modelação 3D do robô</p>
             </li>
         </ul>
-        <h2>Sobre a competição</h2>
+        <h2 id="sobre-a-competicao">Sobre a competição</h2>
         <p>
             O RoboCupJunior Rescue Maze é uma competição internacional de robótica para estudantes dos 14 aos 19 anos.<br><br>
             Um robô totalmente autónomo tem de explorar um labirinto de quadrados de 30 x 30 cm, encontrar vítimas marcadas nas paredes e largar kits de salvamento
@@ -29,5 +58,22 @@
             A disposição do labirinto muda antes de cada prova, por isso nada pode ser pré-programado.<br><br>
             Cada prova dura no máximo 8 minutos. As equipas são avaliadas pelo desempenho nas provas, pela documentação técnica (relatório de design, vídeo e poster) e por um desafio surpresa de reprogramação.
         </p>
-    </body>
+				</article>
+				<nav class="pager" aria-label="Páginas"><a class="prev" href="algoritmo.html"><span>Anterior</span>Algoritmo de exploração</a><a class="next" href="otzpt.html"><span>Seguinte</span>otzpt</a></nav>
+			</main>
+			<aside class="toc-col">
+				<nav class="contents" aria-labelledby="nesta"><h2 id="nesta">Nesta página</h2><ol><li><a href="#participantes-da-equipa">Participantes da equipa</a></li><li><a href="#sobre-a-competicao">Sobre a competição</a></li></ol></nav>
+			</aside>
+		</div>
+
+		<footer class="colophon">
+			<div class="container">
+				<div class="wall" style="--at: 24%" aria-hidden="true"></div>
+				<div class="row">
+					<p class="mark">12MHZ</p>
+					<p>Equipa de RoboCupJunior Rescue Maze. Código em <a href="https://github.com/otzpt/Maze_12MHZ">github.com/otzpt/Maze_12MHZ</a>, sob a licença AGPL-3.0. Referência do MicroPython em <a href="https://docs.micropython.org/en/latest/rp2/quickref.html">docs.micropython.org</a>.</p>
+				</div>
+			</div>
+		</footer>
+	</body>
 </html>

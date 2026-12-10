@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="O algoritmo de exploração do labirinto da equipa 12MHZ, em Python, com o código completo.">
+		<title>Algoritmo de exploração, 12MHZ docs</title>
+		<link rel="preconnect" href="https://api.fontshare.com">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="style.css">
+		<script src="search.js" defer></script>
+	</head>
+	<body class="docs-page">
+		<a class="skip" href="#main">Saltar para o conteúdo</a>
+		<header class="topbar">
+			<div class="topbar-inner">
+				<a class="wordmark" href="index.html" aria-label="12MHZ, início">12MHZ <span>docs</span></a>
+				<form class="search" role="search" action="#" hidden>
+					<label class="visually-hidden" for="q">Procurar na documentação</label>
+					<input id="q" type="search" name="q" placeholder="Procurar" autocomplete="off" spellcheck="false" aria-controls="q-results" aria-expanded="false">
+					<kbd aria-hidden="true">/</kbd>
+					<ol id="q-results" class="search-results" aria-label="Resultados" hidden></ol>
+				</form>
+				<a class="topbar-link" href="https://github.com/otzpt/Maze_12MHZ">GitHub</a>
+			</div>
+			<div class="wall" style="--at: 0px" aria-hidden="true"></div>
+		</header>
+		<div class="docs">
+			<details class="menu-mobile">
+				<summary>Menu: Algoritmo de exploração</summary>
+				<nav aria-label="Documentação"><h2 class="group">Começar</h2><ul><li><a href="index.html">Início</a></li></ul><h2 class="group">Guias</h2><ul><li><a href="codigo.html">Código, o básico</a></li><li><a href="IDE.html">IDEs e upload</a></li><li><a href="git_use.html">Git no terminal</a></li><li><a href="AI.html">Uso de IA</a></li></ul><h2 class="group">Referência</h2><ul><li><a href="algoritmo.html" aria-current="page">Algoritmo de exploração</a></li><li><a href="https://github.com/otzpt/Maze_12MHZ/blob/main/MICROPYTHON_BASICS.md">Guia completo de MicroPython (GitHub)</a></li></ul><h2 class="group">Equipa</h2><ul><li><a href="about.html">Sobre a equipa</a></li><li><a href="otzpt.html">otzpt</a></li><li><a href="santo.html">Santo</a></li></ul><h2 class="group">Em breve</h2><ul><li><span class="soon">Roadmap</span></li><li><span class="soon">Progresso</span></li></ul></nav>
+			</details>
+			<nav class="sidebar" aria-label="Documentação"><h2 class="group">Começar</h2><ul><li><a href="index.html">Início</a></li></ul><h2 class="group">Guias</h2><ul><li><a href="codigo.html">Código, o básico</a></li><li><a href="IDE.html">IDEs e upload</a></li><li><a href="git_use.html">Git no terminal</a></li><li><a href="AI.html">Uso de IA</a></li></ul><h2 class="group">Referência</h2><ul><li><a href="algoritmo.html" aria-current="page">Algoritmo de exploração</a></li><li><a href="https://github.com/otzpt/Maze_12MHZ/blob/main/MICROPYTHON_BASICS.md">Guia completo de MicroPython (GitHub)</a></li></ul><h2 class="group">Equipa</h2><ul><li><a href="about.html">Sobre a equipa</a></li><li><a href="otzpt.html">otzpt</a></li><li><a href="santo.html">Santo</a></li></ul><h2 class="group">Em breve</h2><ul><li><span class="soon">Roadmap</span></li><li><span class="soon">Progresso</span></li></ul></nav>
+			<main id="main" class="page">
+				<header class="page-head">
+					<h1>Algoritmo de exploração</h1>
+					<p class="lead">Como o robô explora um labirinto que nunca viu, em Python que corre no MicroPython.</p>
+				</header>
+				<article class="prose">
+<h2 id="a-ideia">A ideia</h2>
+<p>O robô só conhece os quadrados onde já esteve. Em cada passo vai para o quadrado por visitar mais próximo, procurando em largura pelos caminhos que já conhece. Quando não sobra nenhum, volta à partida pelo caminho mais curto.</p>
+<p>É o mesmo algoritmo da <a href="index.html">simulação da página inicial</a>.</p>
+<h2 id="os-quatro-passos">Os quatro passos</h2>
+<ol>
+<li><strong>Sentir</strong>: ler as quatro paredes do quadrado e guardá-las no mapa.</li>
+<li><strong>Escolher</strong>: procurar em largura o quadrado por visitar mais próximo.</li>
+<li><strong>Andar</strong>: seguir a rota. Num quadrado preto, recuar e marcá-lo como buraco.</li>
+<li><strong>Voltar</strong>: sem nada por visitar, regressar à partida.</li>
+</ol>
+<h2 id="o-que-o-robo-tem-de-saber-fazer">O que o robô tem de saber fazer</h2>
+<p>O algoritmo não sabe nada de motores nem sensores. O robô real tem de dar estas quatro funções; as direções são absolutas (<code>0</code> norte, <code>1</code> este, <code>2</code> sul, <code>3</code> oeste).</p>
+<pre><code>class Robo:
+    def ler_paredes(self): ...      # [n, e, s, o] com True onde há parede
+    def andar(self, d): ...         # virar para d e avançar um quadrado (30 cm)
+    def quadrado_preto(self): ...   # sensor de cor por baixo do robô
+    def recuar(self, d): ...        # voltar ao quadrado de onde veio</code></pre>
+<h2 id="testar-sem-robo">Testar sem robô</h2>
+<p>O ficheiro traz um robô simulado e um labirinto em texto. Corre no computador com Python:</p>
+<pre><code>python3 exemplos/explorar.py
+visitados: 11 de 11 | buracos: [(1, 1)] | passos: 22</code></pre>
+<p>Foi testado também em 300 labirintos gerados ao acaso: visitou todos os quadrados alcançáveis, evitou os buracos e acabou na partida. Ainda não correu no robô.</p>
+<h2 id="o-codigo-completo">O código completo</h2>
+<p>Ficheiro: <a href="exemplos/explorar.py">exemplos/explorar.py</a>.</p>
+<pre><code># Explorar um labirinto de quadrados, como no RoboCupJunior Rescue Maze.
+#
+# Ideia: o robô só conhece os quadrados onde já esteve. Em cada passo vai
+# para o quadrado por visitar mais próximo (procura em largura sobre o mapa
+# que já conhece). Quando não sobra nenhum, volta à partida.
+#
+# Funciona em MicroPython e em Python normal. O robô real tem de dar as
+# quatro funções da classe Robo; aqui em baixo há um robô simulado para testar.
+
+N, E, S, O = 0, 1, 2, 3          # direções absolutas: norte, este, sul, oeste
+DX = (0, 1, 0, -1)
+DY = (-1, 0, 1, 0)
+NOMES = (&quot;norte&quot;, &quot;este&quot;, &quot;sul&quot;, &quot;oeste&quot;)
+
+
+def vizinho(q, d):
+    return (q[0] + DX[d], q[1] + DY[d])
+
+
+class Mapa:
+    def __init__(self):
+        self.paredes = {}        # (x, y) -&gt; [n, e, s, o], True onde há parede
+        self.buracos = set()     # quadrados pretos já descobertos
+
+    def abertos(self, q):
+        &quot;&quot;&quot;Direções e vizinhos para onde se pode ir a partir de q.&quot;&quot;&quot;
+        for d in range(4):
+            if not self.paredes[q][d]:
+                v = vizinho(q, d)
+                if v not in self.buracos:
+                    yield d, v
+
+
+def procurar(mapa, inicio, chegou):
+    &quot;&quot;&quot;Procura em largura pelos quadrados conhecidos.
+    Devolve a lista de direções até ao primeiro quadrado onde chegou(q) é
+    verdade, ou None se não houver nenhum.&quot;&quot;&quot;
+    fila = [inicio]
+    veio = {inicio: None}        # quadrado -&gt; (anterior, direção)
+    i = 0
+    while i &lt; len(fila):
+        q = fila[i]
+        i += 1
+        if chegou(q):
+            passos = []
+            while veio[q] is not None:
+                q, d = veio[q]
+                passos.append(d)
+            passos.reverse()
+            return passos
+        if q not in mapa.paredes:
+            continue             # ainda não visitado: não sabemos as paredes
+        for d, v in mapa.abertos(q):
+            if v not in veio:
+                veio[v] = (q, d)
+                fila.append(v)
+    return None
+
+
+def explorar(robo, partida=(0, 0)):
+    mapa = Mapa()
+    atual = partida
+    while True:
+        mapa.paredes[atual] = robo.ler_paredes()
+        rota = procurar(mapa, atual, lambda q: q not in mapa.paredes)
+        if rota is None:
+            break                # nada mais por visitar
+        for d in rota:
+            destino = vizinho(atual, d)
+            robo.andar(d)
+            if robo.quadrado_preto():
+                robo.recuar(d)   # volta ao quadrado anterior
+                mapa.buracos.add(destino)
+                break
+            atual = destino
+    # volta à partida pelo caminho mais curto conhecido
+    for d in procurar(mapa, atual, lambda q: q == partida):
+        robo.andar(d)
+        atual = vizinho(atual, d)
+    return mapa
+
+
+class Robo:
+    &quot;&quot;&quot;O que o robô real tem de saber fazer.&quot;&quot;&quot;
+    def ler_paredes(self):       # [n, e, s, o] com True onde há parede
+        raise NotImplementedError
+    def andar(self, d):          # virar para d e avançar um quadrado (30 cm)
+        raise NotImplementedError
+    def quadrado_preto(self):    # sensor de cor por baixo do robô
+        raise NotImplementedError
+    def recuar(self, d):         # voltar ao quadrado de onde veio
+        raise NotImplementedError
+
+
+class RoboSimulado(Robo):
+    &quot;&quot;&quot;Um labirinto escrito em texto, para testar sem robô.
+    &#x27;#&#x27; parede, &#x27;.&#x27; chão, &#x27;P&#x27; quadrado preto. Cada quadrado ocupa uma célula
+    ímpar da grelha.&quot;&quot;&quot;
+    def __init__(self, desenho, partida):
+        self.g = [list(l) for l in desenho]
+        self.q = partida
+        self.passos = 0
+
+    def _celula(self, q):
+        return self.g[2 * q[1] + 1][2 * q[0] + 1]
+
+    def ler_paredes(self):
+        x, y = self.q
+        cx, cy = 2 * x + 1, 2 * y + 1
+        return [self.g[cy + DY[d]][cx + DX[d]] == &quot;#&quot; for d in range(4)]
+
+    def andar(self, d):
+        assert not self.ler_paredes()[d], &quot;bateu numa parede&quot;
+        self.q = vizinho(self.q, d)
+        self.passos += 1
+
+    def quadrado_preto(self):
+        return self._celula(self.q) == &quot;P&quot;
+
+    def recuar(self, d):
+        self.q = vizinho(self.q, (d + 2) % 4)
+        self.passos += 1
+
+
+if __name__ == &quot;__main__&quot;:
+    LABIRINTO = [
+        &quot;#########&quot;,
+        &quot;#. . .#.#&quot;,
+        &quot;# ### # #&quot;,
+        &quot;#.#P . .#&quot;,
+        &quot;# # ### #&quot;,
+        &quot;#. .#. .#&quot;,
+        &quot;#########&quot;,
+    ]
+    robo = RoboSimulado(LABIRINTO, (0, 0))
+    mapa = explorar(robo, (0, 0))
+    livres = sum(1 for linha in LABIRINTO[1::2] for c in linha[1::2] if c == &quot;.&quot;)
+    assert len(mapa.paredes) == livres, (len(mapa.paredes), livres)
+    assert mapa.buracos == {(1, 1)}
+    assert robo.q == (0, 0)
+    print(&quot;visitados:&quot;, len(mapa.paredes), &quot;de&quot;, livres, &quot;| buracos:&quot;, sorted(mapa.buracos), &quot;| passos:&quot;, robo.passos)
+</code></pre>
+				</article>
+				<nav class="pager" aria-label="Páginas"><a class="prev" href="AI.html"><span>Anterior</span>Uso de IA</a><a class="next" href="about.html"><span>Seguinte</span>Sobre a equipa</a></nav>
+			</main>
+			<aside class="toc-col">
+				<nav class="contents" aria-labelledby="nesta"><h2 id="nesta">Nesta página</h2><ol><li><a href="#a-ideia">A ideia</a></li><li><a href="#os-quatro-passos">Os quatro passos</a></li><li><a href="#o-que-o-robo-tem-de-saber-fazer">O que o robô tem de saber fazer</a></li><li><a href="#testar-sem-robo">Testar sem robô</a></li><li><a href="#o-codigo-completo">O código completo</a></li></ol></nav>
+			</aside>
+		</div>
+
+		<footer class="colophon">
+			<div class="container">
+				<div class="wall" style="--at: 24%" aria-hidden="true"></div>
+				<div class="row">
+					<p class="mark">12MHZ</p>
+					<p>Equipa de RoboCupJunior Rescue Maze. Código em <a href="https://github.com/otzpt/Maze_12MHZ">github.com/otzpt/Maze_12MHZ</a>, sob a licença AGPL-3.0. Referência do MicroPython em <a href="https://docs.micropython.org/en/latest/rp2/quickref.html">docs.micropython.org</a>.</p>
+				</div>
+			</div>
+		</footer>
+	</body>
+</html>

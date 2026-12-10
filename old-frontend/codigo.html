@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+        <title>Código, o básico</title>
+    </head>
+    <body>
+<nav class="site" aria-label="Site"><a class="brand" href="index.html">12MHZ</a><a href="codigo.html" aria-current="page">Código</a><a href="IDE.html">Upload</a><a href="git_use.html">Git</a><a href="AI.html">IA</a><a href="about.html">Equipa</a></nav>
+        <h1>Código, o básico</h1>
+        <p>
+            O robô usa uma Raspberry Pi Pico com MicroPython (Python para microcontroladores).
+            Esta página é um resumo. O guia completo está em
+            <a href="https://github.com/otzpt/Maze_12MHZ/blob/main/MICROPYTHON_BASICS.md">MICROPYTHON_BASICS.md</a> (em inglês).
+            Documentação oficial: <a href="https://docs.micropython.org/en/latest/rp2/quickref.html">docs.micropython.org (Pico)</a>.
+        </p>
+
+        <h2>Estrutura</h2>
+        <p>
+            O ficheiro <code>main.py</code> corre sozinho quando a placa liga.
+            O código no topo corre uma vez, o <code>while True:</code> corre sem parar.
+        </p>
+<pre><code>import time
+
+# corre uma vez quando o robô liga
+print("arrancou")
+
+while True:
+    # corre sem parar
+    print("ola")
+    time.sleep_ms(1000)</code></pre>
+        <p>O <code>print</code> aparece na consola do Thonny ou no <code>mpremote repl</code>. Quando algo não funciona, imprime os valores.</p>
+        <p>A indentação (4 espaços) define os blocos. Não há <code>{ }</code> nem <code>;</code>.</p>
+
+        <h2>Variáveis</h2>
+<pre><code>velocidade = 200      # numero inteiro
+cm = 12.5             # numero decimal
+parede = False        # True ou False
+PIN_LED = 15          # constante: nome em maiusculas, por convencao</code></pre>
+
+        <h2>Pins</h2>
+        <p>Os números são os GPIO (GP15 é <code>15</code>), não os números físicos dos pins na placa.</p>
+<pre><code>from machine import Pin, ADC, PWM
+
+led = Pin("LED", Pin.OUT)             # LED da placa
+led.value(1)                          # liga (0 desliga)
+
+botao = Pin(14, Pin.IN, Pin.PULL_UP)
+v = botao.value()                     # 1 solto, 0 carregado (com PULL_UP)
+
+sensor = ADC(Pin(26))                 # analogico so no GP26, GP27, GP28
+a = sensor.read_u16()                 # le 0 a 65535
+
+motor = PWM(Pin(16))
+motor.freq(1000)
+motor.duty_u16(40000)                 # velocidade de 0 a 65535</code></pre>
+        <p>A Pico funciona a 3,3 V. Os pins <strong>não</strong> aguentam 5 V (atenção ao ECHO do HC-SR04, precisa de divisor de tensão).</p>
+
+        <h2>Decisões e ciclos</h2>
+<pre><code>if distancia &lt; 10:
+    parar()
+else:
+    andar()
+
+for i in range(5):
+    pass    # corre 5 vezes</code></pre>
+
+        <h2>Funções</h2>
+<pre><code>def andar(velocidade):
+    pass    # codigo aqui</code></pre>
+
+        <h2>Tempo sem parar o robô</h2>
+<pre><code>ultimo = time.ticks_ms()
+
+while True:
+    agora = time.ticks_ms()
+    if time.ticks_diff(agora, ultimo) &gt;= 500:   # a cada 500 ms
+        ultimo = agora
+        # coisa periodica aqui
+    # o resto continua a correr</code></pre>
+        <p><code>time.sleep()</code> para tudo. Usa <code>time.ticks_diff</code> e não <code>agora - ultimo</code>, o contador dá a volta.</p>
+
+        <h2>Erros comuns</h2>
+        <ul>
+            <li>Indentação errada ou tabs misturados com espaços.</li>
+            <li>Falta de <code>:</code> no fim de <code>if</code>, <code>for</code>, <code>while</code>, <code>def</code>.</li>
+            <li>Usar o número físico do pin em vez do número GP.</li>
+            <li>Guardar como <code>teste.py</code> e esperar que corra ao ligar. Só o <code>main.py</code> corre sozinho.</li>
+            <li>Ligar 5 V a um pin da Pico.</li>
+            <li>Ligar motores diretamente aos pins. Usa sempre uma ponte H e bateria própria, com o GND partilhado.</li>
+        </ul>
+    </body>
+</html>

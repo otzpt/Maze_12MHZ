@@ -1,26 +1,46 @@
 <!doctype html>
 <html lang="pt">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="style.css">
-        <title>otzpt</title>
-    </head>
-    <body>
-<nav class="site" aria-label="Site"><a class="brand" href="index.html">12MHZ</a><a href="codigo.html">Código</a><a href="IDE.html">Upload</a><a href="git_use.html">Git</a><a href="AI.html">IA</a><a href="about.html" aria-current="page">Equipa</a></nav>
-        <header>
-            <h1>otzpt</h1>
-            <p>Programador, equipa 12MHZ (RoboCupJunior Rescue Maze)</p>
-            <nav>
-                <a href="#sobre">Sobre mim</a> |
-                <a href="#competencias">Competências</a> |
-                <a href="#projetos">Projetos</a> |
-                <a href="#contacto">Contacto</a>
-            </nav>
-        </header>
-        <main>
-            <section id="sobre">
-                <h2>Sobre mim</h2>
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="otzpt, programador da equipa 12MHZ.">
+		<title>otzpt, 12MHZ docs</title>
+		<link rel="preconnect" href="https://api.fontshare.com">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="style.css">
+		<script src="search.js" defer></script>
+	</head>
+	<body class="docs-page">
+		<a class="skip" href="#main">Saltar para o conteúdo</a>
+		<header class="topbar">
+			<div class="topbar-inner">
+				<a class="wordmark" href="index.html" aria-label="12MHZ, início">12MHZ <span>docs</span></a>
+				<form class="search" role="search" action="#" hidden>
+					<label class="visually-hidden" for="q">Procurar na documentação</label>
+					<input id="q" type="search" name="q" placeholder="Procurar" autocomplete="off" spellcheck="false" aria-controls="q-results" aria-expanded="false">
+					<kbd aria-hidden="true">/</kbd>
+					<ol id="q-results" class="search-results" aria-label="Resultados" hidden></ol>
+				</form>
+				<a class="topbar-link" href="https://github.com/otzpt/Maze_12MHZ">GitHub</a>
+			</div>
+			<div class="wall" style="--at: 0px" aria-hidden="true"></div>
+		</header>
+		<div class="docs">
+			<details class="menu-mobile">
+				<summary>Menu: otzpt</summary>
+				<nav aria-label="Documentação"><h2 class="group">Começar</h2><ul><li><a href="index.html">Início</a></li></ul><h2 class="group">Guias</h2><ul><li><a href="codigo.html">Código, o básico</a></li><li><a href="IDE.html">IDEs e upload</a></li><li><a href="git_use.html">Git no terminal</a></li><li><a href="AI.html">Uso de IA</a></li></ul><h2 class="group">Referência</h2><ul><li><a href="algoritmo.html">Algoritmo de exploração</a></li><li><a href="https://github.com/otzpt/Maze_12MHZ/blob/main/MICROPYTHON_BASICS.md">Guia completo de MicroPython (GitHub)</a></li></ul><h2 class="group">Equipa</h2><ul><li><a href="about.html">Sobre a equipa</a></li><li><a href="otzpt.html" aria-current="page">otzpt</a></li><li><a href="santo.html">Santo</a></li></ul><h2 class="group">Em breve</h2><ul><li><span class="soon">Roadmap</span></li><li><span class="soon">Progresso</span></li></ul></nav>
+			</details>
+			<nav class="sidebar" aria-label="Documentação"><h2 class="group">Começar</h2><ul><li><a href="index.html">Início</a></li></ul><h2 class="group">Guias</h2><ul><li><a href="codigo.html">Código, o básico</a></li><li><a href="IDE.html">IDEs e upload</a></li><li><a href="git_use.html">Git no terminal</a></li><li><a href="AI.html">Uso de IA</a></li></ul><h2 class="group">Referência</h2><ul><li><a href="algoritmo.html">Algoritmo de exploração</a></li><li><a href="https://github.com/otzpt/Maze_12MHZ/blob/main/MICROPYTHON_BASICS.md">Guia completo de MicroPython (GitHub)</a></li></ul><h2 class="group">Equipa</h2><ul><li><a href="about.html">Sobre a equipa</a></li><li><a href="otzpt.html" aria-current="page">otzpt</a></li><li><a href="santo.html">Santo</a></li></ul><h2 class="group">Em breve</h2><ul><li><span class="soon">Roadmap</span></li><li><span class="soon">Progresso</span></li></ul></nav>
+			<main id="main" class="page">
+				<header class="page-head">
+					<h1>otzpt</h1>
+					<p class="lead">Programador, equipa 12MHZ (RoboCupJunior Rescue Maze)</p>
+				</header>
+				<article class="prose">
+<section>
+                <h2 id="sobre">Sobre mim</h2>
                 <p>
                     Sou o programador principal da equipa 12MHZ. Escrevo o código do robô em MicroPython para a Raspberry Pi Pico
                     e mantenho este website de documentação, feito só com HTML e CSS.
@@ -30,8 +50,8 @@
                     um agente de programação e um modelo de linguagem treinado de raiz. Uso Linux no dia a dia.
                 </p>
             </section>
-            <section id="competencias">
-                <h2>Competências</h2>
+            <section>
+                <h2 id="competencias">Competências</h2>
                 <ul>
                     <li>C Intermedio (main linux C)</li>
                     <li>Python Intermedio e algumas bibliotecas(como pythorch, subprocess, request, json, os, etc)</li>
@@ -40,17 +60,17 @@
                     <li>Linux, Git</li>
                 </ul>
             </section>
-            <section id="projetos">
-                <h2>Projetos</h2>
+            <section>
+                <h2 id="projetos">Projetos</h2>
                 <ul>
                     <li>
-                        <a href="https://github.com/otzpt/VOIDSEED">VOIDSEED</a>
+                        <a class="brand-name" href="https://github.com/otzpt/VOIDSEED">VOIDSEED</a>
                         <p>Transformer de 24M de parâmetros treinado de raiz no TinyStories, sem bibliotecas de treino prontas.</p>
                     </li>
                 </ul>
             </section>
-            <section id="todos-projetos">
-                <h2>Todos os projetos</h2>
+            <section>
+                <h2 id="todos-projetos">Todos os projetos</h2>
                 <h3>Ferramentas</h3>
                 <ul>
                     <li><a href="https://github.com/otzpt/VoidFetch">VoidFetch</a>: versão própria do fastfetch, em C</li>
@@ -72,19 +92,19 @@
                 </ul>
                 <h3>Aprendizagem e bots</h3>
                 <ul>
-                    <li><a href="https://github.com/otzpt/VOIDBOT">VOIDBOT</a>: bot de Slack, projeto de aprendizagem de APIs</li>
+                    <li><a class="brand-name" href="https://github.com/otzpt/VOIDBOT">VOIDBOT</a>: bot de Slack, projeto de aprendizagem de APIs</li>
                 </ul>
                 <h3>Robica</h3>
                 <ul>
                     <li><a href="https://github.com/otzpt/Maze_12MHZ">Maze_12MHZ</a>: código de resolução de labirintos para o robô</li>
                 </ul>
             </section>
-            <section id="vibecoded">
-                <h2>Vibecoded</h2>
+            <section>
+                <h2 id="vibecoded">Vibecoded</h2>
                 <p>Projetos feitos com ajuda de IA.</p>
                 <ul>
                     <li><a href="https://github.com/otzpt/V-Agent">V-Agent</a>: editor com IA local, fork do Zed</li>
-                    <li><a href="https://github.com/otzpt/VOIDTUNE">VOIDTUNE</a>: otimização e debloat para Windows, em WinUI 3</li>
+                    <li><a class="brand-name" href="https://github.com/otzpt/VOIDTUNE">VOIDTUNE</a>: otimização e debloat para Windows, em WinUI 3</li>
                     <li><a href="https://github.com/otzpt/voidtune-website">voidtune-website</a></li>
                     <li><a href="https://github.com/otzpt/pc-oc-sim">pc-oc-sim</a>: simulação no browser de um PC Ryzen 5700X com BIOS e overclock</li>
                     <li><a href="https://github.com/otzpt/CodeLearner">CodeLearner</a>: cursos de programação na linha de comandos, um por linguagem</li>
@@ -92,8 +112,8 @@
                     <li><a href="https://github.com/otzpt/protonlaunch">protonlaunch</a></li>
                 </ul>
             </section>
-            <section id="contacto">
-                <h2>Contacto</h2>
+            <section>
+                <h2 id="contacto">Contacto</h2>
                 <ul>
                     <li>GitHub: <a href="https://github.com/otzpt">otzpt</a></li>
                     <li>Email: <a href="mailto:mrjs10375@gmail.com">mrjs10375@gmail.com</a></li>
@@ -101,9 +121,23 @@
                     <li>Discorde <a href="">otzpt</a></li>
                 </ul>
             </section>
-        </main>
-        <footer>
-            <p><a href="about.html">Voltar à equipa</a></p>
-        </footer>
-    </body>
+<p class="back"><a href="about.html">Voltar à equipa</a></p>
+				</article>
+				<nav class="pager" aria-label="Páginas"><a class="prev" href="about.html"><span>Anterior</span>Sobre a equipa</a><a class="next" href="santo.html"><span>Seguinte</span>Santo</a></nav>
+			</main>
+			<aside class="toc-col">
+				<nav class="contents" aria-labelledby="nesta"><h2 id="nesta">Nesta página</h2><ol><li><a href="#sobre">Sobre mim</a></li><li><a href="#competencias">Competências</a></li><li><a href="#projetos">Projetos</a></li><li><a href="#todos-projetos">Todos os projetos</a></li><li><a href="#vibecoded">Vibecoded</a></li><li><a href="#contacto">Contacto</a></li></ol></nav>
+			</aside>
+		</div>
+
+		<footer class="colophon">
+			<div class="container">
+				<div class="wall" style="--at: 24%" aria-hidden="true"></div>
+				<div class="row">
+					<p class="mark">12MHZ</p>
+					<p>Equipa de RoboCupJunior Rescue Maze. Código em <a href="https://github.com/otzpt/Maze_12MHZ">github.com/otzpt/Maze_12MHZ</a>, sob a licença AGPL-3.0. Referência do MicroPython em <a href="https://docs.micropython.org/en/latest/rp2/quickref.html">docs.micropython.org</a>.</p>
+				</div>
+			</div>
+		</footer>
+	</body>
 </html>

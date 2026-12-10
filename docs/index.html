@@ -3,28 +3,174 @@
 	<head>
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="Guias da equipa 12MHZ para o robô do RoboCupJunior Rescue Maze, com uma simulação do algoritmo de exploração a correr no browser.">
+		<title>12MHZ, guias da equipa para o Rescue Maze</title>
+		<link rel="preconnect" href="https://api.fontshare.com">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 		<link rel="stylesheet" href="style.css">
-		<title>12MHZ, RoboCupJunior Rescue Maze</title>
+		<script src="sim.js" defer></script>
+		<script src="search.js" defer></script>
 	</head>
 	<body>
-<nav class="site" aria-label="Site"><a class="brand" href="index.html">12MHZ</a><a href="codigo.html">Código</a><a href="IDE.html">Upload</a><a href="git_use.html">Git</a><a href="AI.html">IA</a><a href="about.html">Equipa</a></nav>
-		<h1>12MHZ Rescue Maze</h1>
-		<p class="lead">
-			Documentação da equipa <strong>12MHZ</strong> para o RoboCupJunior Rescue Maze:
-			código, ferramentas, regras da equipa, o que já foi feito e o que falta fazer.
-		</p>
+		<a class="skip" href="#main">Saltar para o conteúdo</a>
+		<header class="site-nav site-nav--stage">
+			<nav class="container bar" aria-label="Site">
+				<a class="wordmark" href="index.html" aria-label="12MHZ, início">12MHZ</a>
+				<form class="search" role="search" action="#" hidden>
+					<label class="visually-hidden" for="q">Procurar na documentação</label>
+					<input id="q" type="search" name="q" placeholder="Procurar" autocomplete="off" spellcheck="false" aria-controls="q-results" aria-expanded="false">
+					<kbd aria-hidden="true">/</kbd>
+					<ol id="q-results" class="search-results" aria-label="Resultados" hidden></ol>
+				</form>
+				<ul class="nav-links">
+					<li><a href="codigo.html">Código</a></li>
+					<li><a href="IDE.html">Upload</a></li>
+					<li><a href="git_use.html">Git</a></li>
+					<li><a href="AI.html">IA</a></li>
+					<li><a href="algoritmo.html">Algoritmo</a></li>
+					<li><a href="about.html">Equipa</a></li>
+				</ul>
+			</nav>
+		</header>
 
-		<h2>Documentação</h2>
-		<ul class="pages">
-			<li><a href="codigo.html"><strong>Código, o básico</strong><span>MicroPython na Raspberry Pi Pico: pins, ciclos, funções, erros comuns.</span></a></li>
-			<li><a href="IDE.html"><strong>IDEs e upload</strong><span>Instalar o MicroPython e enviar o código para o robô (Thonny, VS Code, mpremote).</span></a></li>
-			<li><a href="git_use.html"><strong>Git e GitHub</strong><span>O mínimo para trabalhar em equipa sem perder código. Isto é muito importante.</span></a></li>
-			<li><a href="AI.html"><strong>Uso de IA</strong><span>Quando usar, website ou editor, e como fazer um bom pedido.</span></a></li>
-			<li><a href="about.html"><strong>Sobre a equipa</strong><span>Quem somos e como funciona a competição.</span></a></li>
-			<li><span class="soon"><strong>Roadmap</strong> (em breve)</span></li>
-			<li><span class="soon"><strong>Progresso</strong> (em breve)</span></li>
-		</ul>
+		<main id="main">
+			<section class="stage" aria-labelledby="titulo">
+				<div class="container stage-grid">
+					<div class="stage-text">
+						<h1 id="titulo">Um robô sozinho num labirinto que nunca viu</h1>
+						<p class="lead">O algoritmo da equipa 12MHZ a correr aqui, num labirinto novo a cada prova.</p>
+						<div class="stage-actions">
+							<a class="btn btn--primary" href="#guias">Ver os guias</a>
+							<button class="btn" id="sim-novo" type="button">Labirinto novo</button>
+						</div>
+						<dl class="hud">
+							<div><dt>Quadrados visitados</dt><dd id="sim-visitados">0</dd></div>
+							<div><dt>Vítimas encontradas</dt><dd id="sim-vitimas">0/0</dd></div>
+							<div><dt>Buracos evitados</dt><dd id="sim-buracos">0/3</dd></div>
+							<div><dt>Tempo simulado</dt><dd id="sim-tempo">00:00</dd></div>
+						</dl>
+					</div>
+					<figure class="stage-sim">
+						<canvas id="sim" role="img" aria-label="Simulação: um robô explora um labirinto de 10 por 7 quadrados, gerado ao acaso.">Simulação de um robô a explorar um labirinto. Precisa de JavaScript.</canvas>
+						<figcaption>
+							<div class="sim-controls">
+								<button class="btn btn--small" id="sim-pausa" type="button" aria-pressed="false">Pausar</button>
+								<button class="btn btn--small" id="sim-rapido" type="button" aria-pressed="false">4× mais rápido</button>
+							</div>
+							<p class="sim-note">Simulação no browser. Tempo com 2 s por quadrado, 4 s numa poça e 1 s por viragem. Escuro: o que o robô ainda não sentiu.</p>
+						</figcaption>
+						<ol class="sim-log" id="sim-log" aria-label="Registo do robô"></ol>
+						<p class="visually-hidden" id="sim-estado" aria-live="polite"></p>
+					</figure>
+				</div>
+			</section>
 
-		<p>Código no GitHub: <a href="https://github.com/otzpt/Maze_12MHZ">otzpt/Maze_12MHZ</a></p>
+			<section class="section" id="guias" aria-labelledby="guias-titulo">
+				<div class="container">
+					<div class="section-head">
+						<h2 id="guias-titulo">Cada quadrado é um guia</h2>
+						<p>Os pretos são buracos: páginas que ainda não existem. O prateado é o checkpoint, o git.</p>
+					</div>
+					<ul class="arena" aria-label="Mapa dos guias">
+						<li><a href="codigo.html"><span class="t">Código</span><span class="d">MicroPython na Pico: pins, ciclos, funções.</span></a></li>
+						<li class="wb"><a href="IDE.html"><span class="t">Upload</span><span class="d">Instalar o MicroPython e enviar o código.</span></a></li>
+						<li class="silver wb"><a href="git_use.html"><span class="t">Git</span><span class="d">O checkpoint: guardar o trabalho sem o perder.</span></a></li>
+						<li><a href="AI.html"><span class="t">IA</span><span class="d">Website ou editor, e como pedir.</span></a></li>
+						<li class="wr"><a href="about.html"><span class="t">Equipa</span><span class="d">Quem somos e a competição.</span></a></li>
+						<li class="hole"><span class="tile"><span class="t">Roadmap</span><span class="d">Buraco: em breve.</span></span></li>
+						<li class="hole"><span class="tile"><span class="t">Progresso</span><span class="d">Buraco: em breve.</span></span></li>
+						<li class="wl"><a href="https://github.com/otzpt/Maze_12MHZ/blob/main/MICROPYTHON_BASICS.md"><span class="t">Guia completo</span><span class="d">MicroPython, em inglês, no GitHub.</span></a></li>
+					</ul>
+				</div>
+			</section>
+
+			<section class="section section--code" aria-labelledby="algoritmo">
+				<div class="container">
+					<div class="section-head">
+						<h2 id="algoritmo">O algoritmo, em Python</h2>
+						<p>É este que corre na simulação. Testado em 300 labirintos ao acaso, ainda não no robô. <a href="algoritmo.html">A página do algoritmo</a> tem o código completo.</p>
+					</div>
+					<div class="code-split">
+						<ol class="steps">
+							<li><h3>Sentir</h3><p>Ler as quatro paredes do quadrado onde está e guardá-las no mapa.</p></li>
+							<li><h3>Escolher</h3><p>Procurar em largura o quadrado por visitar mais próximo, só por caminhos já conhecidos.</p></li>
+							<li><h3>Andar</h3><p>Seguir a rota. Num quadrado preto, recuar e marcá-lo como buraco.</p></li>
+							<li><h3>Voltar</h3><p>Sem nada por visitar, regressar à partida pelo caminho mais curto.</p></li>
+						</ol>
+						<figure class="code-file">
+							<figcaption><a href="exemplos/explorar.py">exemplos/explorar.py</a></figcaption>
+<pre><code>def explorar(robo, partida=(0, 0)):
+    mapa = Mapa()
+    atual = partida
+    while True:
+        mapa.paredes[atual] = robo.ler_paredes()
+        rota = procurar(mapa, atual, lambda q: q not in mapa.paredes)
+        if rota is None:
+            break                # nada mais por visitar
+        for d in rota:
+            destino = vizinho(atual, d)
+            robo.andar(d)
+            if robo.quadrado_preto():
+                robo.recuar(d)   # volta ao quadrado anterior
+                mapa.buracos.add(destino)
+                break
+            atual = destino
+    # volta à partida pelo caminho mais curto conhecido
+    for d in procurar(mapa, atual, lambda q: q == partida):
+        robo.andar(d)
+        atual = vizinho(atual, d)
+    return mapa</code></pre>
+						</figure>
+					</div>
+				</div>
+			</section>
+
+			<section class="section volt" aria-labelledby="pins">
+				<div class="container">
+					<div class="grid">
+						<p class="big">3,3 V</p>
+						<div>
+							<h2 id="pins">Os pins da Pico não aguentam 5 V</h2>
+							<p class="why">O ECHO do HC-SR04 precisa de divisor de tensão.</p>
+						</div>
+					</div>
+					<dl class="board">
+						<div><dt>Placa</dt><dd>Raspberry Pi Pico</dd></div>
+						<div><dt>Linguagem</dt><dd>MicroPython</dd></div>
+						<div><dt>Arranque</dt><dd><code>main.py</code> corre ao ligar</dd></div>
+						<div><dt>Envio</dt><dd>Thonny ou <code>mpremote</code></dd></div>
+					</dl>
+					<div class="actions">
+						<a class="btn btn--primary" href="codigo.html">Abrir o guia de código</a>
+						<a class="btn" href="IDE.html">Ver como enviar</a>
+					</div>
+				</div>
+			</section>
+
+			<section class="section" aria-labelledby="equipa">
+				<div class="container">
+					<div class="section-head">
+						<h2 id="equipa">Dois participantes, um robô</h2>
+					</div>
+					<ul class="team">
+						<li><a href="otzpt.html"><span class="name">otzpt</span><span class="role">Código do robô e este website</span></a></li>
+						<li><a href="santo.html"><span class="name">Santo</span><span class="role">Modelação 3D do robô</span></a></li>
+					</ul>
+					<p class="team-more"><a href="about.html">Sobre a equipa e a competição</a></p>
+				</div>
+			</section>
+		</main>
+
+		<footer class="colophon">
+			<div class="container">
+				<div class="wall" style="--at: 24%" aria-hidden="true"></div>
+				<div class="row">
+					<p class="mark">12MHZ</p>
+					<p>Equipa de RoboCupJunior Rescue Maze. Código em <a href="https://github.com/otzpt/Maze_12MHZ">github.com/otzpt/Maze_12MHZ</a>, sob a licença AGPL-3.0. Referência do MicroPython em <a href="https://docs.micropython.org/en/latest/rp2/quickref.html">docs.micropython.org</a>.</p>
+				</div>
+			</div>
+		</footer>
 	</body>
 </html>
